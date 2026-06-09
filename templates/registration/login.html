@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Logowanie | StreamZone{% endblock %}
+{% block content %}
+<div class="container page form-page">
+    <div class="form-card">
+        <p class="kicker">Witaj ponownie</p>
+        <h1>Zaloguj się</h1>
+        {% if form.errors %}<div class="form-error">Nieprawidłowa nazwa użytkownika lub hasło.</div>{% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {{ form.as_p }}
+            <button class="button full" type="submit">Zaloguj się</button>
+        </form>
+        <p class="form-footer">Nie masz konta? <a href="{% url 'rejestracja' %}">Zarejestruj się</a></p>
+    </div>
+</div>
+{% endblock %}

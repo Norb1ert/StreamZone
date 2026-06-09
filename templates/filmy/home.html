@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Filmy | StreamZone{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content container">
+        <p class="kicker">Twoje kino. Twój wybór.</p>
+        <h1>Znajdź film<br>na dzisiejszy wieczór.</h1>
+        <p>Przeglądaj bibliotekę, oceniaj filmy i twórz własną listę ulubionych.</p>
+        <form class="search" method="get" action="{% url 'home' %}">
+            <input type="search" name="q" value="{{ zapytanie }}" placeholder="Szukaj po tytule lub gatunku..." aria-label="Szukaj filmów">
+            <button type="submit">Szukaj</button>
+        </form>
+    </div>
+</section>
+
+<div class="container content">
+    {% if not zapytanie and najnowsze %}
+        <section>
+            <div class="section-heading">
+                <div>
+                    <p class="kicker">Świeżo dodane</p>
+                    <h2>Najnowsze filmy</h2>
+                </div>
+            </div>
+            <div class="movie-grid">
+                {% for film in najnowsze %}
+                    {% include "filmy/_film_card.html" %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <section>
+        <div class="section-heading">
+            <div>
+                <p class="kicker">{% if zapytanie %}Wyniki wyszukiwania{% else %}Pełna biblioteka{% endif %}</p>
+                <h2>{% if zapytanie %}Filmy dla „{{ zapytanie }}”{% else %}Wszystkie filmy{% endif %}</h2>
+            </div>
+            <span>{{ filmy|length }} pozycji</span>
+        </div>
+        {% if filmy %}
+            <div class="movie-grid">
+                {% for film in filmy %}
+                    {% include "filmy/_film_card.html" %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Nie znaleziono filmów</h3>
+                <p>Zmień wyszukiwaną frazę lub wróć do pełnej biblioteki.</p>
+                <a class="button" href="{% url 'home' %}">Pokaż wszystkie filmy</a>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

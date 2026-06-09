@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Profil | StreamZone{% endblock %}
+{% block content %}
+<div class="container page form-page">
+    <div class="form-card">
+        <p class="kicker">Ustawienia konta</p>
+        <h1>Twój profil</h1>
+        <p class="muted">Zaktualizuj podstawowe informacje przypisane do konta.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button full" type="submit">Zapisz zmiany</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

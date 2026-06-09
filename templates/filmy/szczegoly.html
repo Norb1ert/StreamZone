@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}{{ film.tytul }} | StreamZone{% endblock %}
+
+{% block content %}
+<div class="detail-background"></div>
+<article class="movie-detail container">
+    <div class="detail-poster">
+        {% if film.plakat %}
+            <img src="{{ film.plakat.url }}" alt="Plakat filmu {{ film.tytul }}">
+        {% else %}
+            <div class="poster-placeholder large"><span>{{ film.tytul|slice:":1" }}</span></div>
+        {% endif %}
+    </div>
+    <div class="detail-content">
+        <p class="kicker">Film</p>
+        <h1>{{ film.tytul }}</h1>
+        <div class="metadata">
+            <span>{{ film.rok_produkcji }}</span>
+            <span>{{ film.gatunek }}</span>
+            <span>{{ film.czas_trwania }} min</span>
+            <span class="rating">★
+                {% if film.srednia_ocen %}
+                    {{ film.srednia_ocen|floatformat:1 }}/10 ({{ film.liczba_ocen }})
+                {% else %}
+                    Brak ocen
+                {% endif %}
+            </span>
+        </div>
+        {% if film.kategorie.all %}
+            <div class="tags">
+                {% for kategoria in film.kategorie.all %}<span>{{ kategoria.nazwa }}</span>{% endfor %}
+            </div>
+        {% endif %}
+        <p class="description">{{ film.opis }}</p>
+
+        {% if user.is_authenticated %}
+            <div class="actions">
+                <form method="post" action="{% url 'przelacz_ulubiony' film.pk %}">
+                    {% csrf_token %}
+                    <button class="button {% if czy_ulubiony %}button-secondary{% endif %}" type="submit">
+                        {% if czy_ulubiony %}Usuń z ulubionych{% else %}+ Dodaj do ulubionych{% endif %}
+                    </button>
+                </form>
+                <form class="rating-form" method="post" action="{% url 'ocen_film' film.pk %}">
+                    {% csrf_token %}
+                    {{ ocena_form.wartosc }}
+                    <button class="button button-secondary" type="submit">Oceń film</button>
+                </form>
+            </div>
+        {% else %}
+            <p class="login-prompt"><a href="{% url 'login' %}?next={{ request.path }}">Zaloguj się</a>, aby dodać film do ulubionych, ocenić go lub skomentować.</p>
+        {% endif %}
+    </div>
+</article>
+
+<section class="comments-section container">
+    <div class="section-heading">
+        <div>
+            <p class="kicker">Dyskusja</p>
+            <h2>Komentarze</h2>
+        </div>
+        <span>{{ film.komentarze.count }}</span>
+    </div>
+
+    {% if user.is_authenticated %}
+        <form class="comment-form panel" method="post" action="{% url 'dodaj_komentarz' film.pk %}">
+            {% csrf_token %}
+            {{ komentarz_form.tresc }}
+            <button class="button" type="submit">Dodaj komentarz</button>
+        </form>
+    {% endif %}
+
+    <div class="comments">
+        {% for komentarz in film.komentarze.all %}
+            <article class="comment panel">
+                <div>
+                    <strong>{{ komentarz.uzytkownik.username }}</strong>
+                    <time>{{ komentarz.data_dodania|date:"d.m.Y, H:i" }}</time>
+                </div>
+                <p>{{ komentarz.tresc|linebreaksbr }}</p>
+                {% if komentarz.uzytkownik == user %}
+                    <form method="post" action="{% url 'usun_komentarz' komentarz.pk %}">
+                        {% csrf_token %}
+                        <button class="text-button danger" type="submit">Usuń komentarz</button>
+                    </form>
+                {% endif %}
+            </article>
+        {% empty %}
+            <div class="empty-state compact"><p>Ten film nie ma jeszcze komentarzy.</p></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Rejestracja | StreamZone{% endblock %}
+{% block content %}
+<div class="container page form-page">
+    <div class="form-card wide">
+        <p class="kicker">Dołącz do StreamZone</p>
+        <h1>Utwórz konto</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button full" type="submit">Załóż konto</button>
+        </form>
+        <p class="form-footer">Masz już konto? <a href="{% url 'login' %}">Zaloguj się</a></p>
+    </div>
+</div>
+{% endblock %}

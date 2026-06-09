@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Ulubione | StreamZone{% endblock %}
+{% block content %}
+<div class="container page">
+    <div class="page-heading">
+        <p class="kicker">Twoja kolekcja</p>
+        <h1>Ulubione filmy</h1>
+    </div>
+    {% if wpisy %}
+        <div class="movie-grid">
+            {% for wpis in wpisy %}
+                {% with film=wpis.film %}{% include "filmy/_film_card.html" %}{% endwith %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>Lista jest jeszcze pusta</h3>
+            <p>Dodaj filmy, do których chcesz łatwo wrócić.</p>
+            <a class="button" href="{% url 'home' %}">Przeglądaj filmy</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+<article class="movie-card">
+    <a class="poster" href="{% url 'szczegoly_filmu' film.pk %}">
+        {% if film.plakat %}
+            <img src="{{ film.plakat.url }}" alt="Plakat filmu {{ film.tytul }}">
+        {% else %}
+            <div class="poster-placeholder"><span>{{ film.tytul|slice:":1" }}</span></div>
+        {% endif %}
+        <span class="duration">{{ film.czas_trwania }} min</span>
+    </a>
+    <div class="movie-card-body">
+        <p class="eyebrow">{{ film.gatunek }} · {{ film.rok_produkcji }}</p>
+        <h3><a href="{% url 'szczegoly_filmu' film.pk %}">{{ film.tytul }}</a></h3>
+        <div class="rating">
+            <span>★</span>
+            {% if film.srednia_ocen %}
+                {{ film.srednia_ocen|floatformat:1 }}/10
+                <small>({{ film.liczba_ocen }})</small>
+            {% else %}
+                <small>Brak ocen</small>
+            {% endif %}
+        </div>
+    </div>
+</article>

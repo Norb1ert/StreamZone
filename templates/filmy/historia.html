@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Historia | StreamZone{% endblock %}
+{% block content %}
+<div class="container page narrow">
+    <div class="page-heading">
+        <p class="kicker">Ostatnio przeglądane</p>
+        <h1>Historia oglądania</h1>
+    </div>
+    <div class="history-list">
+        {% for wpis in wpisy %}
+            <a class="history-item panel" href="{% url 'szczegoly_filmu' wpis.film.pk %}">
+                <div class="history-thumb">
+                    {% if wpis.film.plakat %}<img src="{{ wpis.film.plakat.url }}" alt="">{% else %}<span>{{ wpis.film.tytul|slice:":1" }}</span>{% endif %}
+                </div>
+                <div>
+                    <h3>{{ wpis.film.tytul }}</h3>
+                    <p>{{ wpis.film.gatunek }} · {{ wpis.film.rok_produkcji }}</p>
+                </div>
+                <time>{{ wpis.ostatnio_ogladany|date:"d.m.Y, H:i" }}</time>
+            </a>
+        {% empty %}
+            <div class="empty-state">
+                <h3>Brak historii</h3>
+                <p>Odwiedzone strony filmów pojawią się tutaj.</p>
+                <a class="button" href="{% url 'home' %}">Przeglądaj filmy</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
